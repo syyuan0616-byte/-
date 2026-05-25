@@ -1,0 +1,252 @@
+\section{准备工作}
+\subsection{几个公式}
+\subsubsection{数学期望}
+\[
+\mathbb{E}[X]=\int_\Omega X(\omega)\,\mathrm{d}P(\omega)
+\]
+其中，如果随机变量是离散型，则公式可以变为
+\[
+\mathbb{E}X=\sum_{k} x_k P(X=x_k)
+\]
+如果随机变量是连续型，则公式可以变为
+\[
+\mathbb{E}X=\int_{-\infty}^{+\infty} xf(x)\,\mathrm{d}x
+\]
+\subsubsection{方差}
+\begin{align*}
+D(X) &=\mathbb{E}[(X-\mathbb{E}X)^2]\\
+    &=\mathbb{E}(X^2)-(\mathbb{E}X)^2
+\end{align*}
+\subsubsection{特征函数}
+\[
+\varphi(t)=\mathbb{E}\left[e^{itX}\right]
+\]
+\subsubsection{联合密度函数}
+设$(X,Y)$是二维连续型随机变量，其联合分布函数为
+\[
+F(x,y)=P(X\leq x,Y\leq y)
+\]
+
+$f(x,y)$为联合概率密度函数，如果
+\[
+F(x,y)=\int_{-\infty}^{x} \int_{-\infty}^{y} f(u,v) \,\mathrm{d}v\mathrm{d}u
+\]
+\subsubsection{边缘密度函数}
+$X$的边缘密度函数为联合密度函数对$y$积分
+\[
+f_X (x)=\int_{-\infty}^{+\infty} f(x,y) \,\mathrm{d}y
+\]
+
+$Y$的边缘密度函数为联合密度函数对$x$积分
+\[
+f_Y (y)=\int_{-\infty}^{+\infty} f(x,y) \,\mathrm{d}x
+\]
+
+\subsubsection{条件期望}
+条件期望是在已知某件事发生/某个随机变量取定值的前提下，另一个变量的平均值。
+$\mathbb{E}(X \mid Y)$是随机变量，是$Y$的函数，取值为$\mathbb{E}(\eta \mid \xi=x)$，对应的密度函数是条件概率密度函数。
+
+(1) 离散型
+
+$\eta$关于随机事件$\{\xi=x\}$的条件期望：
+\[
+\mathbb{E}(\eta \mid \xi =x)=\sum_{j} y_jP\{\eta=y_j \mid  \xi =x\}
+\]
+
+(2) 连续型
+在$\xi=x$的条件下，$\eta$的条件数学期望为
+\[
+\mathbb{E}(\eta \mid \xi=x)=\int_{-\infty}^{+\infty}y \,p_{\eta \mid \xi}(y \mid x) \, \mathrm{d}y
+\]
+
+(3) 重期望公式
+
+设$(\xi,\eta)$为二维随机向量，且$\mathbb{E}\xi$存在，则有
+\[
+\mathbb{E}(\eta)=\mathbb{E}[\mathbb{E}(\eta \mid \xi)]
+\]
+(4) 重期望公式的应用
+
+\[
+\mathbb{E}\eta=\sum_{i}\mathbb{E}(\eta \mid \xi=x_i)P\{\xi=x_i\}
+\]
+
+\[
+\mathbb{E}\eta=\int_{-\infty}^{+\infty}\mathbb{E}(\eta \mid \xi=x)p_{\xi}(x)\,\mathrm{d}x
+\]
+
+先按$\xi$的信息做条件平均，再对$\xi$平均一次，就回到原来的普通期望。
+该公式提供了一个在大范围求平均的一种思想方法，即所谓的两次平均法。
+
+
+\subsection{几个定理}
+\subsubsection{大数定律}
+\textbf{1.按收敛条件分类（参考Durrett教材）}
+
+(1)弱大数定律
+
+$X_1,X_2,\dots$独立同分布，$\mathbb{E}[\left|X_i\right|]<\infty$。令$S_n=\sum_{i=1}^{n}X_i$，$\mathbb{E}\left|X_1\right|=\mu$，则
+
+\[
+\frac{S_n}{n}\xrightarrow{P}\mu
+\]
+
+(2)强大数定律
+
+$X_1,X_2,\dots$两两独立同分布，$\mathbb{E}[\left|X_i\right|]<\infty$。令$S_n=\sum_{i=1}^{n}X_i$，$\mathbb{E}X_i=\mu$，则当$n\to\infty$时，
+\[
+\frac{S_n}{n}\xrightarrow{a.s.}\mu
+\]
+
+\textbf{2.按条件要求和应用场景分类}
+
+(1)切比雪夫大数定律
+
+$X_1,X_2,\dots,X_n,\dots$两两不相关，$\mathbb{E}X_i=\mu_i$，存在常数$C>0$，对所有的$i$，有$D(X_i) \leq C$，则
+
+\[
+\frac{1}{n}\sum_{i=1}^{n}X_i \xrightarrow{P} \frac{1}{n}\sum_{i=1}^{n}\mu_i
+\]
+
+(2)辛钦大数定律
+
+$X_1,X_2,\dots,X_n,\dots$独立同分布，$\mathbb{E}X_i=\mu$，则
+\[
+\frac{1}{n}\sum_{i=1}^{n}X_i\xrightarrow{P}\mu
+\]
+
+(3)伯努利大数定律（在伯努利试验中的特殊情况）
+
+设$n_A$为$n$次独立重复伯努利试验中事件$A$发生的次数，每次实验中事件$A$发生的概率为$p$（即$X_i\sim B(1,p)$），则
+\[
+\frac{n_A}{n} \xrightarrow{P} p
+\]
+
+\subsubsection{中心极限定理}
+
+(1)一般的中心极限定理
+
+$X_1,X_2,\dots,X_n,\dots$独立同分布，$\mathbb{E}[X_i]=\mu$，$\text{var}(X_i)=\sigma^2$，则
+\[
+\frac{\sum_{i=1}^{n}X_i-n\mu}{\sqrt{n}\sigma}\xrightarrow{\mathcal{L}}N(0,1)
+\]
+\noindent
+（$\mathcal{L}$为依分布收敛也就是弱收敛，弱收敛的定义为若对极限分布函数$F$的所有连续点$y$，都有
+\[
+\lim_{n\to \infty}F_n(x)=F(x)
+\]
+
+有的教材会用$w$或者$d$）
+
+(2)特殊的中心极限定理
+
+如果$Y\sim B(n,p)$，则
+\[
+\frac{Y-np}{\sqrt{np(1-p)}}\xrightarrow{\mathcal{L}}N(0,1)
+\]
+
+\subsection{数理统计相关内容}
+\subsubsection{样本分布}
+样本$X_1,X_2,\dots,X_n$独立同分布，则其联合分布函数是
+
+\begin{align*}
+    F^*(x_1,x_2,\cdots,x_n)&=P\{X_1\leq x_1,X_2\leq x_2,\cdots X_n\leq x_n\}\\
+    &=P\{X_1\leq x_1\}P\{X_2\leq x_2\}\cdot P\{X_n\leq x_n\}\\
+    &=\prod_{i=1}^{n}F(x_i)
+\end{align*}
+
+如果是离散型随机变量，则样本$X_1,X_2,\dots,X_n$的联合分布列是
+\[
+P\{X_1=x_1,X_2=x_2,\cdots X_n=x_n,\}=\prod_{i=1}^{n}P\{X_i=x_i\}
+\]
+
+如果是连续性随机变量，则样本$X_1,X_2,\dots,X_n$的联合密度函数是
+\[
+f^*(x_1,x_2,\cdots ,x_n)=f(x_1)f(x_2)\cdots f(x_n)=\prod_{i=1}^{n}f(x_i)
+\]
+
+\subsubsection{常用统计量}
+(1) 样本均值：$\overline{X}=\dfrac{1}{n}\sum_{i=1}^{n}X_i$
+
+(2) 样本方差：$S^2=\dfrac{1}{n-1}\sum_{i=1}^{n}(X_i-\overline{X})^2$
+
+(3) 样本标准差：$S=\sqrt{\dfrac{1}{n-1}\sum_{i=1}^{n}(X_i-\overline{X})^2}$
+
+(4) 样本矩：样本$k$阶原点矩：$A_k=\dfrac{1}{n}\sum_{i=1}^{n}X_i^k$；样本$k$阶中心矩：$B_K=\dfrac{1}{n}\sum_{i=1}^{n}(X_i-\overline{X})^k$
+
+(5) 二维随机向量的样本矩：
+
+\noindent
+$X$和$Y$的样本协方差：
+\[
+S_{XY}=\dfrac{1}{n}\sum_{i=1}^{n}(X_i-\overline{X})(Y_i-\overline{Y})
+\]
+样本相关系数：
+\[r_{XY}=\dfrac{\sum_{i=1}^{n}(X_i-\overline{X})(Y_i-\overline{Y})}{\sqrt{\sum_{i=1}^{n}(X_i-\overline{X})^2\sum_{i=1}^{n}(Y_i-\overline{Y})^2}}\]
+
+(6) 顺序统计量：将样本$X_1,X_2,\cdots,X_n$按照从小到大的顺序排列为$X_{(1)}\leq X_{(2)}\leq \cdots \leq X_{(n)}$，\\
+对于$1\leq r\leq x$，$X_{(r)}$的分布函数为
+\[
+F_{(r)}(x)=P\{X_{(r)}\leq x\}=r\binom{n}{r}\int_{0}^{F(x)}t^{r-1}(1-t)^{n-r}\, \mathrm{d}t
+\]
+若$X$为连续型，且有密度函数$f(x)$，则$X_{(r)}$的密度函数为
+\[
+f_{(r)}(x)=F'_{(r)}(x)=r\binom{n}{r}F^{r-1}(x)[1-F(x)]^{n-r}f(x)
+\]
+
+$(X_{(1)},X_{(n)})$的联合分布函数是
+\begin{align*}
+    F(x,y)=P\{X_{(1)}\leq x,X_{(n)}\leq y\}&=P\{X_{(n)}\leq y\}-P\{X_{(1)}>x, X_{(n)}\leq y\}\\
+    &=F^n(y)-
+    \begin{cases}
+        [F(y)-F(x)]^n, \quad &x<y\\
+        0,\quad &x\geq y.
+    \end{cases}
+\end{align*}
+
+(7) 充分统计量是样本的条件分布与参数无关。
+
+(8) 如果$\mathbb{E}[\varphi(T(X_1,X_2,\cdots,X_n))]=0$，对于一切$\theta\in\Theta$，都有$P\{\varphi(T(X_1,X_2,\cdots,X_n))=0\}=1$。
+
+\subsubsection{经验分布函数}
+\[
+F_n(x)=
+\begin{cases}
+    0,\quad  &x<X_{(1)}\\
+    \dfrac{r}{n},\quad &X_{(r)}\leq x<X_{(r+1)},\quad r=1,2,\cdots ,n-1\\
+    1,\quad &X_{(n)}\leq x.
+\end{cases}
+\]
+则$F_n(x) \xrightarrow{P} F(x)$
+
+\subsubsection{$\alpha$分位数}
+随机变量$X$的分布为$F(x)$，对于$0<\alpha<1$，若$x_\alpha$满足
+\[
+P\{X>x_\alpha\}=\alpha
+\]
+则$x_\alpha$是$\alpha$分位数。
+
+对于标准正态分布$N(0,1)$，$x_\alpha$表示为$u_\alpha$。
+
+\subsubsection{Slutsky引理}
+$\{X_n,n\geq 1\}$和$\{Y_n,n\geq 1\}$是两个随机变量序列，当$n\to +\infty$时，$X_n\xrightarrow{\mathcal{L}} X$，$Y_n\xrightarrow{P}c$（$c$为常数），则
+\begin{align*}
+    X_n\pm Y_n &\xrightarrow{\mathcal{L}}X\pm c\\
+    X_nY_n &\xrightarrow{\mathcal{L}}cX\\
+    X_n/Y_n &\xrightarrow{\mathcal{L}}X/c(c\neq 0)
+\end{align*}
+
+\subsubsection{指数族}
+$\mathcal{F}=\{f(x,\theta):\theta \in \Theta\}$是定义在样本空间$\chi$上的分布族，若$f(x,\theta)$是指数族，如果可以表示为
+\[
+f(x,\theta)=C(\theta)\exp \left\{\sum_{i=1}^{k}Q_i(\theta)T_i(x)\right\}h(x)
+\]
+
+指数族的充分统计量是
+\[
+T(X_1,X_2,\cdots,X_n)=(T_1(X_1,X_2,\cdots,X_n),T_2(X_1,X_2,\cdots,X_n),\cdots,T_k(X_1,X_2,\cdots,X_n))
+\]
+
+
+
+

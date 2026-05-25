@@ -1,0 +1,142 @@
+\section{其他分布}
+
+\subsection{伽马分布$Ga(\alpha,\lambda)$}
+主要用来描述 “等待一系列随机事件累计发生所需要的总时间”，是指数分布的推广。描述多个独立且相继发生的随机事件的总等待时间。
+
+\subsubsection{参数空间}
+\[
+\Theta=\{(\alpha,\lambda) \mid \alpha>0,\lambda>0\}
+\]
+
+
+\subsubsection{概率密度函数}
+\[
+f(x)=
+\begin{cases}
+    \dfrac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x},\quad &x>0\\
+    0,\quad &x\leq 0
+\end{cases}
+\]
+\noindent
+$\alpha$：形状参数（$\alpha>0$）\\
+$\lambda$：尺度参数（$\lambda>0$）\\
+$\Gamma(\alpha)=\int_{0}^{+\infty}x^{\alpha-1}e^{-x}\, \mathrm{d}x$
+
+\subsubsection{主要参数}
+(1) 数学期望：$\frac{\alpha}{\lambda}$
+
+(2) 方差：$\frac{\alpha}{\lambda^2}$
+
+(3) 特征函数：$\varphi(t)=(1-\frac{it}{\lambda})^{-\alpha}$
+
+\subsubsection{主要性质}
+(1) $\alpha=1$时，$Ga(1,\lambda)$是数学期望为$1/\lambda$的指数分布。
+
+(2) 如果$\alpha=n/2$，$\lambda=1/2$，$n$为自然数，则是自由度为$n$的$\chi^2$分布。
+
+\subsubsection{其他}
+(1) 样本分布族是指数族，其形式为
+\[
+f(\boldsymbol{x},\boldsymbol{\theta})=\dfrac{\lambda^{n\alpha}}{[\Gamma(\alpha)]}\exp \left\{-\lambda\sum_{i=1}^{n}x_i+(\alpha-1)\sum_{i=1}^{n}\ln x_i\right\}I_{[x_i>0,i=1,2,\cdots,x_n]}
+\]
+
+(2) $(\prod_{i=1}^{n}X_i,\sum_{i=1}^{n}X_i)$是充分统计量。
+
+\subsubsection{主要图像}
+
+\includegraphics[width=0.8\textwidth]{gammadist.png}
+
+\subsection{柯西分布}
+柯西分布描述极端波动、无均值无方差、尾部极厚的随机现象，常出现在角度、随机射线与高风险场景。
+
+\subsection{参数空间}
+\[
+\Theta=\{(\mu,\lambda) \mid \mu \in \mathbb{R} ,\lambda>0\}
+\]
+
+
+\subsubsection{概率密度函数}
+\[
+f(x,\mu,\lambda)=\dfrac{\lambda}{\pi [\lambda^2+(x-\mu)^2]},\quad -\infty<x<+\infty
+\]
+
+\noindent
+$\mu$：未知参数，决定中位数和众数\\
+$\lambda$：尺度参数，反映分布的离散性
+
+\subsubsection{主要性质}
+(1) 数学期望和方差都不存在。
+
+(2) 特征函数是$\varphi(t)=e^{i\mu t-\lambda|t|}$
+
+\subsubsection{主要图像}
+标准柯西分布（$\mu=0,\lambda=1$）与标准正态分布的比较
+
+\includegraphics[width=0.8\textwidth]{cauchy.png}
+
+\subsection{双参数指数分布}
+一段 “绝对安全 / 不发生” 的guaranteed时间$\mu$+之后标准指数分布的随机寿命。 
+
+\subsubsection{参数空间}
+\[
+\Theta=\{(\mu,\lambda) \mid \mu\in\mathbb{R}, \lambda>0\}
+\]
+
+\subsubsection{概率密度函数}
+\[
+f(x)=
+\begin{cases}
+    \lambda e^{-\lambda(x-\mu)},\quad &x>\mu,\\
+    0,\quad &\text{其他}
+\end{cases}
+\]
+\noindent
+$\mu$：位置参数，事件发生的最早时间/最小阈值 \\
+$\lambda$：尺度参数，单位时间内事件发生的瞬时速率（失效率）
+
+\subsubsection{其他}
+(1) $(X_{(1)},\sum_{i=1}^{n}X_i)$是充分统计量。
+
+\subsection{拉普拉斯分布}
+用来描述比正态分布更尖、尾部更厚的随机误差，比如测量误差、信号噪声。
+\subsubsection{参数空间}
+\[
+\Theta=\{(\alpha,\beta ) \mid \alpha \in \mathbb{R},\beta>0\}
+\]
+\subsubsection{概率密度函数}
+\[
+f(x)=\dfrac{1}{2\beta}e^{-\frac{|x-\alpha|}{\beta}},\quad-\infty<x<+\infty
+\]
+
+\subsubsection{主要参数}
+(1) 数学期望：$\alpha$
+
+(2) 方差：$2\beta^2$
+
+(3) 数学期望：$\varphi(t)=\frac{e^{it\alpha}}{1+\beta^2t^2}$
+
+\subsubsection{其他}
+(1) 其样本分布是指数族。
+
+\subsection{瑞利分布}
+描述二维正态随机向量的模长，可以描述平面随机向量的长度、信号幅度、风速、振动幅度，比如平面上随机运动的距离。
+\subsubsection{参数空间}
+\[
+\Theta=\{\theta \mid \theta>0\}
+\]
+\subsubsection{概率密度函数}
+\[
+f(x)=
+\begin{cases}
+    2\theta x e^{-\theta x^2},\quad &x>0,\\
+    0,\quad &\text{其他},
+\end{cases}
+\]
+
+\subsubsection{主要参数}
+(1) 数学期望：$\frac{1}{2} \sqrt{\frac{\pi}{\theta}}$
+
+(2) 方差：$(1-\frac{\pi}{4})\theta$
+
+\subsubsection{其他}
+(1) 其样本分布是指数族

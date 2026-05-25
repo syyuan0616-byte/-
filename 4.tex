@@ -1,0 +1,175 @@
+\section{三大分布}
+\subsection{$\chi^2$分布}
+主要用来描述方差与波动，用来研究 “波动大小” 和 “分布是否吻合”。刻画正态样本的平方和的分布，常用于方差的区间估计，拟合优度检验（看实际观测与理论是否一致），独立性检验（列联表分析）。
+\subsubsection{构造性定义}
+设$X_1,X_2,\dots,X_n$独立同分布，且$X_1\sim N(0,1)$，令\[\xi =X_1^2+X_2^2+\cdots+X_n^2 \]，则称随机变量$\xi$是自由度为$n$的$\chi^2$变量，$\xi$所服从的分布称为自由度为$n$的$\chi^2$分布，记作$\xi\sim\chi^2(n)$，其中$n$为独立随机变量的个数。
+\subsubsection{分布}
+\[
+F(x)=
+\begin{cases}
+    \dfrac{1}{2^{n/2}\Gamma\left(\frac{n}{2}\right)}\int_{0}^{x}t^{\frac{n}{2}-1}e^{-\frac{t}{2}}\,\mathrm{d}t,\quad&x>0\\
+    0,\quad&x\leq 0.
+\end{cases}
+\]
+\subsubsection{概率密度函数}
+\[
+f(x)=
+\begin{cases}
+    \dfrac{1}{2^{n/2}\Gamma\left(n/2\right)}x^{n/2-1}e^{-x/2},\quad &x>0,\\
+    0,\quad &x\leq0.    
+\end{cases}
+\]
+
+其中$\Gamma(\alpha)=\int_{0}^{+\infty}x^{\alpha-1}e^{-x} \,\mathrm{d} x\quad (\alpha>0)$是伽马函数。
+\subsubsection{主要参数}
+(1)数学期望：$n$
+
+(2)方差：$2n$
+
+(3)特征函数：$\varphi(t)=(1-2it)^{-n/2}$
+
+\subsubsection{主要图像}
+\begin{tikzpicture}
+\begin{axis}[
+    title={$\chi^2$ 分布概率密度函数 $\chi^2(n)$},
+    xlabel={$x$},
+    ylabel={$f(x)$},
+    xmin=0, xmax=40,
+    ymin=0, ymax=0.2, % 调低y轴，曲线更美观
+    axis lines=middle,
+    grid=none,
+    label style={font=\small},
+    tick label style={font=\small},
+    title style={font=\small\bfseries},
+    legend pos=north east,
+    legend style={font=\small},
+    ylabel style={xshift=10pt,yshift=10pt}
+]
+% n=1：Γ(0.5)=√π，直接代入
+\addplot[red, thick, domain=0.001:40, samples=500] 
+    { (x^(-0.5)*exp(-x/2)) / (sqrt(2)*sqrt(pi)) };
+\addlegendentry{$n=1$}
+% n=4：Γ(2)=1!=1，直接代入
+\addplot[green, thick, domain=0:40, samples=500] 
+    { (x^(1)*exp(-x/2)) / (4*1) };
+\addlegendentry{$n=4$}
+% n=10：Γ(5)=4!=24，直接代入
+\addplot[blue, thick, domain=0:40, samples=500] 
+    { (x^(4)*exp(-x/2)) / (32*24) };
+\addlegendentry{$n=10$}
+% n=20：Γ(10)=9!=362880，直接代入
+\addplot[orange, thick, domain=0:40, samples=500] 
+    { (x^(9)*exp(-x/2)) / (1024*362880) };
+\addlegendentry{$n=20$}
+\end{axis}
+\end{tikzpicture}
+\subsubsection{主要性质}
+(1)再生性
+
+(2)$\chi^2(2)$分布是数学期望为2的指数分布。
+
+(3)自由度$n$越大时，$\chi^2(n)$的密度函数越趋于正态分布
+
+\subsection{$t$分布}
+主要用来描述小样本下的均值差异。总体方差未知、样本量较小时，用样本标准差代替总体标准差，均值标准化后服从$t$分布，用于单个/两个总体均值的检验，均值的置信区间，回归系数的显著性检验。
+\subsubsection{构造性定义}
+设随机变量$X\sim N(0,1)$，$Y\sim \chi^2(n)$，且$X$与$Y$相互独立，则称随机变量\[T=\frac{X}{\sqrt{Y/n}}\]为自由度为$n$的$t$变量，其分布成为自由度为$n$的$t$分布，记作$T\sim t(n)$
+\subsubsection{分布}
+\subsubsection{概率密度函数}
+\[
+f(x)=\dfrac{\Gamma((n+1)/2)}{\Gamma(n/2)\sqrt{n \pi}}(1+t^2/n)^{-(n+1)/2},\quad -\infty<t<+\infty
+\]
+\subsubsection{主要参数}
+(1)数学期望：0
+
+(2)方差：$\frac{n}{n-2}$
+
+(3)特征函数：
+
+\subsubsection{性质}
+(1) $t$分布的密度函数关于$y$轴对称，且$\lim_{|x|\to +\infty}f(x)=0.$
+
+(2) $t$分布的密度函数曲线中间高，两边低，左右对称，与标准正态分布相似，\[\lim_{n \to +\infty}f(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2}\]。
+
+(3) 对于$r<n$，$\mathbb{E}(T^r)$存在，且有
+\[
+\mathbb{E}(T^r)=
+\begin{cases}
+    n^{\frac{r}{2}}\dfrac{\Gamma((r+1)/2)\Gamma((n-r)/2)}{\sqrt{\pi}\Gamma(n/2)},\quad &\text{当}r\text{是偶数时，}\\
+    0,\quad &\text{当}r\text{是奇数时}.
+\end{cases}
+\]
+
+(4)自由度为1的$t$分布称为柯西分布。
+\subsubsection{主要性质}
+(1) 自由度为1的$t$分布称为柯西分布。
+
+
+\subsubsection{主要图像}
+\begin{tikzpicture}[scale=1.2]
+\begin{axis}[
+    title={$t$ 分布与标准正态分布对比},
+    xlabel={$x$},
+    ylabel={$f(x)$},
+    xmin=-4, xmax=4,
+    ymin=0, ymax=0.45,
+    axis lines=middle,
+    grid=none,
+    label style={font=\small},
+    tick label style={font=\small},
+    legend pos=north east,
+    legend style={font=\small}
+]
+% 标准正态分布 N(0,1)：无改动，保留原有写法
+\addplot[black, thick, domain=-4:4, samples=300] 
+    {exp(-x^2/2)/sqrt(2*pi)};
+\addlegendentry{$N(0,1)$}
+
+% t(2)：手动代入Γ(3/2)=√π/2，Γ(2/2)=Γ(1)=1，化简后公式
+\addplot[orange, thick, domain=-4:4, samples=300] 
+    {1/( (1 + x^2/2)^(3/2) * 2*sqrt(2) )};
+\addlegendentry{$t(2)$}
+
+% t(20)：手动代入Γ(21/2)=19!!√π/2^10=654729075√π/1024，Γ(20/2)=Γ(10)=362880，化简后直接计算系数
+\addplot[green, thick, domain=-4:4, samples=300] 
+    {0.3989 * (1 + x^2/20)^(-10.5)};
+\addlegendentry{$t(20)$}
+\end{axis}
+\end{tikzpicture}
+
+\subsection{$F$分布}
+主要用来描述两个方差的比值，用来比较 “两组波动谁更大”，以及 “多组均值是否相同”。。由两个独立卡方变量除以各自自由度之比构成，用于两个总体方差的比较，方差分析（ANOVA）判断多组均值是否有差异，回归方程整体显著性检验。
+\subsubsection{构造性定义}
+设随机变量$X\sim \chi^2(m)$，$Y\sim \chi^2(n)$，且$X$与$Y$相互独立，则称随机变量
+\[
+F=\frac{X/m}{Y/n}
+\]
+为自由度为$m$和$n$的$F$变量，其所服从的分布称为$F$分布，记作$F\sim F(m,n)$，其中$m$称为第一自由度，$n$称为第二自由度。
+\subsubsection{分布}
+\subsubsection{概率密度函数}
+\[
+f(x)=
+\begin{cases}
+    \dfrac{\Gamma((m+n)/2)}{\Gamma(m/2)\Gamma(n/2)}\left(\dfrac{m}{n}\right)^{m/2}x^{m/2-1}\left(1+\dfrac{m}{n}x\right)^{-(m+n)/2},\quad &x>0,\\
+    0,\quad &x\leq0.
+\end{cases}
+\]
+\subsubsection{主要参数}
+(1)数学期望：$\dfrac{n}{n-2}$ $\quad(n>2)$
+
+(2)方差：$\dfrac{2n^2(m+n-2)}{m(n-2)^2(n-4)}$ $\quad(n>4)$
+
+
+\subsubsection{性质}
+(1) 设随机变量$F\sim F(m,n)$，则$1/F\sim F(n,m)$
+
+(2) 设$T\sim t(n)$，则$T^2\sim F(1,n)$
+
+(3) 设$X\sim F(m,n)$，则对$r>0$有
+\[
+\mathbb{E}(X^r)=\left(\dfrac{n}{m}\right)^r\dfrac{\Gamma\left(\dfrac{m}{2}+r\right)\Gamma\left(\dfrac{n}{2}-r\right)}{\Gamma\left(\dfrac{n}{2}\right)\Gamma\left(\dfrac{m}{2}\right)},\quad 2r<n.
+\]
+
+\subsubsection{主要图像}
+
+\includegraphics[width=0.8\textwidth]{Fdist.png}

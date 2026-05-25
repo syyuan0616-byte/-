@@ -1,0 +1,358 @@
+\section{离散型随机变量的分布}
+\subsection{两点分布 $B(1,p)$}
+又名0-1分布，伯努利分布。其实际意义是：只做一次试验，结果只有成功/失败两种可能，即二项分布中$n=1$。
+
+\subsubsection{参数空间}
+\[
+\Theta=\{p\mid 0<p<1\}
+\]
+其中$p$为单次试验成功的概率
+\subsubsection{分布列}
+\[
+P\{X=k\}=p^k(1-p)^{1-k}
+\quad k=0,1
+\]
+
+\noindent
+$p$：单次成功的概率\\
+$k$：单次伯努利试验的结果取值
+\subsubsection{主要参数}
+(1)数学期望：$p$
+
+(2)方差：$p(1-p)$
+
+(3)特征函数：$\varphi(t)=pe^{it}+1-p$
+
+\subsubsection{主要性质}
+(1) 再生性（由抽样分布可得）
+
+\subsubsection{其他}
+(1) 样本$X_1,X_2,\cdots,X_n$的联合分布列是
+\begin{align*}
+    P\left\{X_1=x_1,X_2=x_2,\cdots,X_n=x_n,p\right\}=\prod_{i=1}^{n}P\{X_i=x_i\}\\
+    =p^{\sum_{i=1}^{n}x_i}(1-p)^{n-\sum_{i=1}^{n}x_i}
+\end{align*}
+
+(2) $T=\sum_{i=1}^{n}X_i$的抽样分布是$T\sim B(n,p)$，即
+\[
+P\{T=t\}=P\left\{\sum_{i=1}^{n}X_i=t\right\}=\binom{n}{t}p^t(1-p)^{n-t}
+\]
+
+(3) $X_1,X_2,\cdots,X_n$是两点分布$B(1,p)$的样本，则
+\[
+\dfrac{\sqrt{n}(\overline{X}-p)}{\sqrt{\overline{X}(1-\overline{X})}}\xrightarrow{\mathcal{L}}N(0,1)
+\]
+
+(4) $\sum_{i=1}^{n}X_i$是充分统计量，也是完备统计量。
+
+\subsubsection{主要图像}
+\begin{tikzpicture}
+\begin{axis}[
+    % 坐标轴标签
+    xlabel={试验结果取值$k$},
+    ylabel={概率 $P(X=k)$},
+    % 坐标轴范围：x取0-1（仅两个值），y取0-1（概率范围）
+    xmin=-0.5, xmax=1.5,
+    ymin=0, ymax=1.2,
+    % 坐标轴刻度：仅显示0和1（离散取值）
+    xtick={0,1},
+    ytick={0,0.4,0.6,1},
+    % 标题：标注参数p
+    title={两点分布 $B(1,0.6)$ 概率分布图},
+    % 样式：坐标轴居中，无网格
+    axis lines=middle,
+    grid=none,
+    % 标签位置：适配中文
+    label style={font=\small\kaishu},
+    tick label style={font=\small},
+    title style={font=\small\bfseries},
+    xlabel style={
+      xshift=30pt,   % 向左移动
+      yshift=0pt,    % 向上移动
+      rotate=0
+    }
+]
+% 绘制离散竖线：ycomb是离散竖线专用样式
+% X=0，概率0.4（1-p）；X=1，概率0.6（p）
+\addplot+[ycomb, red, mark=*] coordinates {
+    (0, 0.4)
+    (1, 0.6)
+};
+\end{axis}
+\end{tikzpicture}
+\subsection{二项分布 $B(n,p)$}
+
+其实际意义是：做n次独立重复的伯努利试验中成功的次数。
+
+\subsubsection{参数空间}
+\[
+\Theta=\{(n,p) \mid n\geq 1,0<p<1 \}
+\]
+\subsubsection{分布列}
+\[
+P\{X=k\}=\binom{n}{k} p^k (1-p)^{n-k},\quad k=0,1,2,\dots,n
+\]
+
+\noindent
+$n$：总共的实验次数\\
+$p$：单次成功的概率\\
+$k$：表示n次独立重复伯努利试验中，事件发生成功的次数 
+\subsubsection{主要参数}
+(1)数学期望：$np$
+
+(2)方差：$np(1-p)$
+
+(3)特征函数：$\varphi(t)=(pe^{it}+1-p)^n$
+
+\subsubsection{其他}
+(1) 二项分布$B(n,p)$是指数族，形式为
+\[
+f(x,\theta)=(1-\theta^n)\exp\left\{x \ln x\dfrac{\theta}{1-\theta}\right\}\binom{n}{k}
+\]
+
+\subsubsection{主要图像}
+
+\begin{tikzpicture}
+\begin{axis}[
+    % 坐标轴设置
+    xlabel={成功次数 $k$},
+    ylabel={概率 $P(X=k)$},
+    title={二项分布 \(B(10,0.5)\) 概率质量函数},
+    xmin=-0.5, xmax=10.5,   % 适配 n=10 的取值范围
+    ymin=0, ymax=0.3,       % 概率最大值约为 C(10,5)*0.5^10 ≈ 0.246
+    xtick={0,1,...,10},     % 显示所有 k 刻度
+    ytick={0,0.05,0.1,0.15,0.2,0.25},
+    axis lines=middle,      % 坐标轴居中
+    grid=none,
+    label style={font=\small},
+    tick label style={font=\small},
+    title style={font=\small\bfseries},
+    xlabel style={
+      xshift=30pt,   % 向左移动
+      yshift=5pt,    % 向上移动
+      rotate=0
+    }
+]
+
+% 绘制二项分布 B(10, 0.5) 的竖线图（ycomb）
+\addplot+[ycomb, red, mark=*] coordinates {
+    (0, 0.0009765625)
+    (1, 0.009765625)
+    (2, 0.0439453125)
+    (3, 0.1171875)
+    (4, 0.205078125)
+    (5, 0.24609375)
+    (6, 0.205078125)
+    (7, 0.1171875)
+    (8, 0.0439453125)
+    (9, 0.009765625)
+    (10, 0.0009765625)
+};
+\end{axis}
+\end{tikzpicture}
+
+\subsection{泊松分布$P(\lambda)$}
+
+其实际意义是：描述固定时间或空间内独立稀有事件发生次数，刻画稀有但有固定平均速率的随机计数现象。
+
+\subsubsection{参数空间}
+\[
+\Theta=\{\lambda \mid \lambda>0\}
+\]
+
+\subsubsection{分布列}
+\[
+P\{X=k\}=\frac{\lambda^k}{k!}e^{-\lambda},\quad k=0,1,2,\dots
+\]
+\noindent
+$k$：事件发生次数（非负整数）\\
+$\lambda$：单位时间或者空间内事件平均发生次数（$\lambda=np$）
+\subsubsection{主要参数}
+(1)数学期望：$\lambda$
+
+(2)方差：$\lambda$
+
+(3)特征函数：$\varphi(t)=e^{\lambda(e^{it}-1)}$
+
+\subsubsection{其他}
+(1) 泊松分布$P(\theta)$是指数族，其形式为
+\[
+f(x,\theta)=e^{-\theta}\exp \{x \ln \theta\}\dfrac{1}{x!}
+\]
+
+(2) $\sum_{i=1}^{n}X_i$是充分统计量，也是完备统计量
+
+\subsubsection{主要图像}
+
+\begin{tikzpicture}
+\begin{axis}[
+    xlabel={事件发生次数 $k$},
+    ylabel={概率 $P(X=k)$},
+    title={泊松分布 $P(3)$ 概率分布图},
+    xmin=-0.5, xmax=10.5,
+    ymin=0, ymax=0.3,
+    xtick={0,1,...,10},
+    ytick={0,0.05,0.1,0.15,0.2,0.25},
+    axis lines=middle,
+    grid=none,
+    label style={font=\small},
+    tick label style={font=\small},
+    title style={font=\small\bfseries},
+    xlabel style={
+      xshift=40pt,   % 向左移动
+      yshift=2pt,    % 向上移动
+      rotate=0
+    }
+]
+% 泊松分布 P(3) 的坐标点
+\addplot+[ycomb, red, mark=*] coordinates {
+    (0, 0.0498)
+    (1, 0.1494)
+    (2, 0.2240)
+    (3, 0.2240)
+    (4, 0.1680)
+    (5, 0.1008)
+    (6, 0.0504)
+    (7, 0.0216)
+    (8, 0.0081)
+    (9, 0.0027)
+    (10, 0.0008)
+};
+\end{axis}
+\end{tikzpicture}
+
+\subsection{几何分布$G(p)$}
+在一系列独立重复的伯努利试验中，首次成功所需要的试验次数。
+\subsubsection{参数空间}
+\[
+\Theta=\{p \mid 0<p<1\}
+\]
+\subsubsection{分布列}
+\[
+P\{X=k\}=p(1-p)^{k-1},\quad k=1,2,\dots
+\]
+
+\noindent
+$k$：首次成功所需要的试验次数\\
+$p$：单次成功的概率
+\subsubsection{主要参数}
+(1)数学期望：$\frac{1}{p}$
+
+(2)方差：$\frac{1-p}{p^2}$
+
+(3)特征函数：$\varphi(t)=\frac{pe^{it}}{1-(1-p)e^{it}}$
+
+\subsubsection{其他}
+(1) $\sum_{i=1}^{n}X_i$是充分统计量。
+
+\subsubsection{主要图像}
+\begin{tikzpicture}
+\begin{axis}[
+    xlabel={试验次数 $k$},
+    ylabel={概率 $P(X=k)$},
+    title={几何分布 $G(0.3)$ 概率分布图},
+    xmin=-0.5, xmax=10.5,
+    ymin=0, ymax=0.35,
+    xtick={0,1,...,10},
+    ytick={0,0.1,0.2,0.3},
+    axis lines=middle,
+    grid=none,
+    label style={font=\small},
+    tick label style={font=\small},
+    title style={font=\small\bfseries},
+    ylabel style={
+      xshift=2pt,   % 向左移动
+      yshift=5pt,    % 向上移动
+      rotate=0
+    },
+    xlabel style={
+      xshift=30pt,   % 向左移动
+      yshift=10pt,    % 向上移动
+      rotate=0
+    }
+]
+
+% 几何分布 G(0.3)
+\addplot+[ycomb, red, mark=*] coordinates {
+    (1, 0.3)
+    (2, 0.21)
+    (3, 0.147)
+    (4, 0.1029)
+    (5, 0.07203)
+    (6, 0.050421)
+    (7, 0.0352947)
+    (8, 0.0247063)
+    (9, 0.0172944)
+    (10, 0.0121061)
+};
+\end{axis}
+\end{tikzpicture}
+\subsection{超几何分布$H(M,N,n)$}
+在有限总体、无放回抽样中，抽到具有某种特征个体的数量。它刻画了在总体规模固定、且抽样不重复的条件下，目标个体出现次数的概率规律。
+\subsubsection{参数空间}
+\[
+\Theta=\{N,M,n \mid M\leq N,n\leq N,\text{均为非负整数}\}
+\]
+\subsubsection{分布列}
+\begin{align*}
+    &P\{X=k\}=\frac{\dbinom{M}{k}\dbinom{N-M}{n-k}}{\dbinom{N}{n}},\\
+    &\max\{0,M+n-N\}\leq k \leq \min\{M,n\}
+\end{align*}
+\noindent
+$N$：总体中个体总数\\
+$M$：总体中具有某种特征的个体数\\
+$n$：无放回抽取的样本数量\\
+$k$：在抽取的$n$中，具有该特征的个体数
+
+
+\subsubsection{主要参数}
+(1)数学期望：$\frac{nM}{N}$
+
+(2)方差：
+\[
+\frac{nM(N-M)(N-n)}{N^2(N-1)}
+\]
+
+
+(3)特征函数：
+\[
+\varphi(t)=\sum_{k=0}^{n}\frac{\binom{M}{k}\binom{N-M}{n-k}}{\binom{N}{n}}e^{ikt}
+\]
+
+\subsubsection{主要图像}
+
+\begin{tikzpicture}
+\begin{axis}[
+    xlabel={样本中目标个数$k$},
+    ylabel={概率 $P(X=k)$},
+    title={超几何分布 $H(20,8,5)$},
+    xmin=-0.5, xmax=5.5,
+    ymin=0, ymax=0.45,
+    xtick={0,1,2,3,4,5},
+    ytick={0,0.1,0.2,0.3,0.4},
+    axis lines=middle,
+    grid=none,
+    label style={font=\small},
+    tick label style={font=\small},
+    title style={font=\small\bfseries},
+    xlabel style={
+      xshift=40pt,   % 向左移动
+      yshift=5pt,    % 向上移动
+      rotate=0
+    },
+    ylabel style={
+      xshift=5pt,   % 向左移动
+      yshift=0pt,    % 向上移动
+      rotate=0
+    }
+]
+\addplot+[ycomb, red, mark=*] coordinates {
+    (0, 0.0511)
+    (1, 0.2554)
+    (2, 0.3973)
+    (3, 0.2384)
+    (4, 0.0542)
+    (5, 0.0036)
+};
+\end{axis}
+\end{tikzpicture}
